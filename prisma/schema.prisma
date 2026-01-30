@@ -1,0 +1,33 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Presentation {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slides    Slide[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("presentations")
+}
+
+model Slide {
+  id             Int          @id @default(autoincrement())
+  title          String
+  content        String       @db.Text
+  presentationId Int
+  presentation   Presentation @relation(fields: [presentationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@map("slides")
+}
