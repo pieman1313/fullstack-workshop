@@ -1,0 +1,13 @@
+---
+description: For presentation-related requests, consult the presentations MCP first
+alwaysApply: true
+---
+
+# Presentations MCP first (this repo)
+
+When the user asks **anything presentation-related** (slides/content, “present/preview”, editing/creating presentations, presentation routes/actions, websocket live reload, or expected behavior), do this in order:
+
+1. **Consult the presentations MCP first** (`project-0-full-stack-workshop-presentations`) to ground answers in the workshop/presentation source of truth.
+2. **Follow MCP safety**: before calling any MCP tool, first list/read its tool schema descriptor file (per MCP workflow). Then call the MCP tool.
+3. **Only then** fall back to codebase search/changes/tests if the MCP does not answer it fully, or if the question is specifically about implementation details in this repo.
+

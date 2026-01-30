@@ -105,6 +105,31 @@ Create a WebSocket client utility and a LiveReloadWrapper component. Connect to 
 
 ---
 
+## ⚡ Quick Start (Final Application)
+
+Once you've completed all checkpoints, you can run the application:
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start PostgreSQL with Docker
+docker compose up -d
+
+# 3. Setup database (run migrations and seed data)
+npm run db:setup
+
+# 4. Start the WebSocket server (for live reload)
+npm run ws:dev
+
+# 5. In a separate terminal, start the development server
+npm run dev
+```
+
+Then open [http://localhost:3000](http://localhost:3000)
+
+---
+
 ## 📚 Additional Resources
 
 - [Next.js Documentation](https://nextjs.org/docs)
